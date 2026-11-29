@@ -50,6 +50,7 @@ const jsonld = {
       mainEntityOfPage: { '@id': url },
       url,
       headline: p.title,
+      ...(p.seoTitle !== p.title ? { alternativeHeadline: p.seoTitle } : {}),
       description: p.description,
       datePublished: p.date,
       dateModified: p.modified,
@@ -71,7 +72,7 @@ const jsonld = {
       '@type': 'WebPage',
       '@id': url,
       url,
-      name: p.title,
+      name: p.seoTitle,
       description: p.description,
       inLanguage: 'ja',
       datePublished: p.date,
@@ -94,7 +95,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title={p.title} description={p.description} path={p.url} jsonld={jsonld} image={p.og} article={{ published: p.date, modified: p.modified, section: tag?.ja }} tweet={p.hasTweet} noindex={p.noindex}>
+<Base title={p.seoTitle} description={p.description} path={p.url} jsonld={jsonld} image={p.og} article={{ published: p.date, modified: p.modified, section: tag?.ja }} tweet={p.hasTweet} noindex={p.noindex}>
   <article class="post">
     <header class="post__head">
       <p class="post__word display fit" style={`--n:${word.length - 1}`}>

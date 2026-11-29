@@ -3,7 +3,9 @@
 //   posts/<番号>.html … 旧ブログ（WordPress）から移した記事。本文は HTML のまま
 //   posts/<番号>.md   … これから書く記事。本文は Markdown
 //
-// どちらも頭に --- で挟んだ欄を持つ（title・date・modified・tags・image・related・description・author・textbook・noindex）。
+// どちらも頭に --- で挟んだ欄を持つ（title・date・modified・tags・image・related・description・author・textbook・noindex・seo_title）。
+// seo_title: 検索結果と SNS に出す題（<title>・og:title）。頁の見出し・一覧・パンくずは title のまま。30全角以内（英数は半角で0.5）で、
+// 検索される語を頭に置き、本文にある事実だけで書く。2026-11-29、オーナー「ブログのタイトル、全然SEO/AIO向けじゃないよね」「ガッツリ頼む」で全記事に付けた。
 // noindex: true の記事は頁としては残すが、検索には出さない（noindex, follow）。sitemap・llms.txt・llms-full.txt からも外す。
 // 2026-11-29、教科書と主題が重なり、検索でほとんど表示されていなかった旧記事に付けた（オーナー依頼「旧ブログ記事、整理する必要あるな」）。
 // 番号がそのまま URL（/archives/<番号>）になる。新しい記事は、いちばん大きい番号の次を使う。
@@ -37,6 +39,7 @@ export type Post = {
   hasTweet: boolean;
   textbook?: { url: string; title: string }; // 同じ主題の、教科書（tsam.co.jp/startup）の頁
   noindex: boolean; // 検索に出さない記事（頁は残す）
+  seoTitle: string; // 検索結果に出す題。欄が無ければ title と同じ
 };
 
 const DIR = path.join(process.cwd(), 'posts');
@@ -67,6 +70,13 @@ function describe(html: string) {
   const cut = t.slice(0, 120);
   const i = cut.lastIndexOf('。');
   return i >= 70 ? cut.slice(0, i + 1) : `${t.slice(0, 118)}…`;
+}
+
+// 検索用の題の長さの番人（全角で30まで。英数は半角で0.5）
+function checkSeoTitle(t: string, file: string) {
+  const w = [...t].reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 0.5 : 1), 0);
+  if (w > 30) throw new Error(`posts/${file}: seo_title は 30全角まで（いま ${w}）`);
+  return t;
 }
 
 // 書いた説明文の長さの番人。検索結果で切られない長さ（125字まで）。短すぎるのも枠の無駄なので 60 字から。
@@ -123,6 +133,7 @@ function load(): Post[] {
       hasTweet: html.includes('twitter-tweet'),
       textbook: data.textbook ? textbookPage(String(data.textbook), `posts/${file}`) : undefined,
       noindex: data.noindex === true,
+      seoTitle: data.seo_title ? checkSeoTitle(String(data.seo_title), file) : String(data.title),
     });
   }
   return list.sort((a, b) => (a.date < b.date ? 1 : -1));
