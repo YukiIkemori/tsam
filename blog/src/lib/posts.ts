@@ -205,11 +205,12 @@ const relatedMap = new Map<number, Post[]>();
     relatedMap.set(p.id, [...picked, ...rest].slice(0, RN));
   }
   const inbound = new Map<number, number>(posts.map((p) => [p.id, 0]));
-  for (const l of relatedMap.values()) for (const q of l) inbound.set(q.id, inbound.get(q.id)! + 1);
+  // 線として数えるのは、検索に出している頁から来るものだけ
+  for (const [id, l] of relatedMap) if (!byId.get(id)!.noindex) for (const q of l) inbound.set(q.id, inbound.get(q.id)! + 1);
   const swapped = new Set<number>();
   for (const o of posts.filter((p) => !p.noindex && inbound.get(p.id) === 0)) {
     const hosts = posts
-      .filter((h) => h.id !== o.id && !swapped.has(h.id))
+      .filter((h) => h.id !== o.id && !h.noindex && !swapped.has(h.id))
       .map((h) => ({ h, s: similarity(o, h) }))
       .sort((a, b) => b.s - a.s);
     for (const { h } of hosts) {
