@@ -96,6 +96,12 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-top: clamp(10px, 1.6vw, 20px); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--mute); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration-color: var(--coral); }
+.crumbs + .post__title { margin-top: clamp(4px, 1vw, 14px); }
+/* 記事の頭の要点（検索結果用に手で書いた説明文をそのまま見せる。AI の要約と、読む前の人のため。2026-11-29） */
+.post__lead { max-width: 46rem; margin-bottom: 2.6em; padding: 2px 0 2px clamp(16px, 2vw, 24px); border-left: 2px solid var(--coral); font-size: 0.9375rem; line-height: 1.95; }
+.post__lead b { display: block; margin-bottom: 4px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; color: var(--mute); }
 .post__cols { margin-top: clamp(36px, 6vw, 96px); }
 .post__side { display: grid; gap: 14px; align-content: start; font-size: 0.8125rem; line-height: 1.7; }
 .post__by small { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--mute); }
