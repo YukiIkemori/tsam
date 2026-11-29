@@ -7,6 +7,16 @@
       "trailingSlash": false,
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "redirects": [
+        { "source": "/archives/4561", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
+        { "source": "/archives/4561/", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
+        { "source": "/archives/5447", "destination": "https://tsam.co.jp/startup/tam-sam-som", "type": 301 },
+        { "source": "/archives/5447/", "destination": "https://tsam.co.jp/startup/tam-sam-som", "type": 301 },
+        { "source": "/archives/5449", "destination": "https://tsam.co.jp/startup/pmf", "type": 301 },
+        { "source": "/archives/5449/", "destination": "https://tsam.co.jp/startup/pmf", "type": 301 },
+        { "source": "/archives/5455", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
+        { "source": "/archives/5455/", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
+        { "source": "/archives/5428", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
+        { "source": "/archives/5428/", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
         { "source": "/archives/:id", "destination": "https://blog.tsam.co.jp/archives/:id", "type": 301 },
         { "source": "/blog", "destination": "https://blog.tsam.co.jp/", "type": 301 },
         { "source": "/pages/transaction", "destination": "/", "type": 301 },
@@ -24,6 +34,18 @@
       "cleanUrls": true,
       "trailingSlash": false,
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "redirects": [
+        { "source": "/archives/4561", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
+        { "source": "/archives/4561/", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
+        { "source": "/archives/5447", "destination": "https://tsam.co.jp/startup/tam-sam-som", "type": 301 },
+        { "source": "/archives/5447/", "destination": "https://tsam.co.jp/startup/tam-sam-som", "type": 301 },
+        { "source": "/archives/5449", "destination": "https://tsam.co.jp/startup/pmf", "type": 301 },
+        { "source": "/archives/5449/", "destination": "https://tsam.co.jp/startup/pmf", "type": 301 },
+        { "source": "/archives/5455", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
+        { "source": "/archives/5455/", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
+        { "source": "/archives/5428", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
+        { "source": "/archives/5428/", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 }
+      ],
       "headers": [
         { "source": "/_astro/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
         { "source": "/images/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
