@@ -107,6 +107,9 @@ cd www && npm install && npm run build && npx astro preview   # http://localhost
   4561→what-is-startup、5447→tam-sam-som、5449→pmf、5455→user-interview、5428→mindset。原稿は消し（git の履歴に残る）、`firebase.json` の
   ブログと公式の両方に転送を書いた（公式の `/archives/<番号>` から来ても一回で着くよう、ワイルドカードより先）。クリックは5本ともゼロだった。
   **教科書と旧ブログのあいだに 301 を張るのはこの5本だけ。**ほかの重複は下の「教科書」の節のとおり
+- **検索用の題**（2026-11-29、オーナー「ブログのタイトル、全然SEO/AIO向けじゃないよね」「ガッツリ頼む」）：頭の欄 `seo_title`。検索結果と SNS に出る題（`<title>`・og:title・WebPage の name・BlogPosting の alternativeHeadline）だけが変わり、
+  頁の見出し・一覧・パンくず・headline は `title` のまま（**題そのものは変えない**決まりは守っている）。30全角以内（英数は半角0.5。超えると build が止まる）、検索される語を頭に、本文にある事実だけで書く。
+  検索に出している全173本に付けた。Search Console で表示のあった記事は、出ていた語（例：5583 は「虚栄心とは」「きよえいしん とは」）を頭に置いた。**新しい記事にも付ける**
 - **記事を直したら `modified` を直す**（sitemap の lastmod と構造化データの dateModified がここから出る）
 - **タグ**は `blog/src/data/site.ts` の `tags`。`en` は頁の大きな見出しで、o のある語にする（「|」の位置の o が輪になる）
 - **書いた人・著書**は公式サイトと同じ一か所（`www/src/data/person.ts`）を読む。直すのは向こう
@@ -131,7 +134,7 @@ cd www && npm install && npm run build && npx astro preview   # http://localhost
 - 頁を足したら `src/pages/sitemap.xml.ts` の `fixed` と `llms.txt.ts` の「頁」に足す（教科書の頁は原稿から自動で入る）
 - `sitemap.xml` の lastmod は教科書の頁だけ（原稿の `mod`）。ほかの頁には書いていない（手で書くと直すたびに嘘になるため）
 - 一番効くのはブログ165本。記事ごとに BlogPosting とパンくず、canonical（`blog.tsam.co.jp/archives/<番号>`）を入れてある。
-  記事の title は題そのまま（30全角を超えるものもあるが、題は変えない）。description は本文の書き出しから 120 字まで（`blog/src/lib/posts.ts`）
+  記事の題（title）はそのまま（30全角を超えるものもあるが、題は変えない）。検索結果に出す題は `seo_title`（上の「ブログの更新のしかた」）。description は本文の書き出しから 120 字まで（`blog/src/lib/posts.ts`）
 
 ## お問い合わせフォーム
 
