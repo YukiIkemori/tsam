@@ -3,7 +3,9 @@
 //   posts/<番号>.html … 旧ブログ（WordPress）から移した記事。本文は HTML のまま
 //   posts/<番号>.md   … これから書く記事。本文は Markdown
 //
-// どちらも頭に --- で挟んだ欄を持つ（title・date・modified・tags・image・related・description・author・textbook）。
+// どちらも頭に --- で挟んだ欄を持つ（title・date・modified・tags・image・related・description・author・textbook・noindex）。
+// noindex: true の記事は頁としては残すが、検索には出さない（noindex, follow）。sitemap・llms.txt・llms-full.txt からも外す。
+// 2026-11-29、教科書と主題が重なり、検索でほとんど表示されていなかった旧記事に付けた（オーナー依頼「旧ブログ記事、整理する必要あるな」）。
 // 番号がそのまま URL（/archives/<番号>）になる。新しい記事は、いちばん大きい番号の次を使う。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,6 +36,7 @@ export type Post = {
   relatedIds: number[];
   hasTweet: boolean;
   textbook?: { url: string; title: string }; // 同じ主題の、教科書（tsam.co.jp/startup）の頁
+  noindex: boolean; // 検索に出さない記事（頁は残す）
 };
 
 const DIR = path.join(process.cwd(), 'posts');
@@ -119,6 +122,7 @@ function load(): Post[] {
       relatedIds: data.related ?? [],
       hasTweet: html.includes('twitter-tweet'),
       textbook: data.textbook ? textbookPage(String(data.textbook), `posts/${file}`) : undefined,
+      noindex: data.noindex === true,
     });
   }
   return list.sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -126,6 +130,8 @@ function load(): Post[] {
 
 export const posts = load();
 export const byId = new Map(posts.map((p) => [p.id, p]));
+// 検索に出す記事だけ（sitemap・llms.txt・llms-full.txt が使う）
+export const indexed = posts.filter((p) => !p.noindex);
 
 // 関連記事。欄に書いてあるもの（旧ブログの関連記事を引き継いだもの）は頭の2本まで使い、残りは中身の近い記事で埋める。
 // 近さは本文の「2文字の並び」を TF-IDF で数えた cosine。同じタグなら少し足す。

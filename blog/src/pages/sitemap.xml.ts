@@ -2,7 +2,7 @@
 // 記事の頁には図（image:image）も載せる。lastmod は記事の欄の modified（無ければ date）。**記事を直したら modified を直す。**一覧の頁には書かない。
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
-import { posts, usedTags, abs } from '../lib/posts';
+import { indexed, usedTags, abs } from '../lib/posts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -12,7 +12,8 @@ export const GET: APIRoute = () => {
     `<url><loc>${site.url}/archives</loc></url>`,
     ...usedTags.map((t) => `<url><loc>${site.url}/tags/${t.slug}</loc></url>`),
     // 記事の図も載せる（画像検索の入口。SNS 用の画像と本文の図。同じものは一度だけ）
-    ...posts.map((p) => {
+    // noindex の記事は載せない
+    ...indexed.map((p) => {
       const imgs = [...new Set([...(p.og ? [p.og] : []), ...p.images].map(abs))];
       return `<url><loc>${site.url}${p.url}</loc><lastmod>${p.modified}</lastmod>${imgs.map((i) => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join('')}</url>`;
     }),

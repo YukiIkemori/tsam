@@ -2,12 +2,12 @@
 // まだ標準ではなく、検索の順位が上がる根拠も無い。費用がゼロだから置いている。
 import type { APIRoute } from 'astro';
 import { site, author, books } from '../data/site';
-import { posts, usedTags, firstYear, lastYear, abs } from '../lib/posts';
+import { posts, indexed, usedTags, firstYear, lastYear, abs } from '../lib/posts';
 
 export const GET: APIRoute = () => {
   const body = `# ${site.name}
 
-> ${site.description}。${firstYear}年から${lastYear}年までの全${posts.length}本。
+> ${site.description}。${firstYear}年から${lastYear}年までの全${posts.length}本（ここには検索に出している${indexed.length}本を載せる）。
 
 - 運営: 株式会社tsam（${site.home}/）
 - 書き手: ${author.name}（${author.latin}）。${author.role}。${author.bio.join('')}
@@ -20,12 +20,12 @@ ${usedTags
   .map(
     (t) => `## ${t.ja}
 
-${t.posts.map((p) => `- [${p.title}](${abs(p.url)})（${p.date.slice(0, 10)}）: ${p.description}`).join('\n')}`,
+${t.posts.filter((p) => !p.noindex).map((p) => `- [${p.title}](${abs(p.url)})（${p.date.slice(0, 10)}）: ${p.description}`).join('\n')}`,
   )
   .join('\n\n')}
 ${
-  posts.some((p) => p.tags.length === 0)
-    ? `\n## タグなし\n\n${posts.filter((p) => p.tags.length === 0).map((p) => `- [${p.title}](${abs(p.url)})（${p.date.slice(0, 10)}）`).join('\n')}\n`
+  indexed.some((p) => p.tags.length === 0)
+    ? `\n## タグなし\n\n${indexed.filter((p) => p.tags.length === 0).map((p) => `- [${p.title}](${abs(p.url)})（${p.date.slice(0, 10)}）`).join('\n')}\n`
     : ''
 }`;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
