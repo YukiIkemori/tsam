@@ -2,7 +2,7 @@
 // 本文は記事の頁と同じもの（見出しは ## に、段落は空行で区切る）。足していないし、削ってもいない。
 import type { APIRoute } from 'astro';
 import { site, author, org } from '../data/site';
-import { posts, abs } from '../lib/posts';
+import { indexed as posts, abs } from '../lib/posts';
 
 const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const decode = (s: string) =>
@@ -35,7 +35,7 @@ function plain(html: string) {
 export const GET: APIRoute = () => {
   const body = `# ${site.name} 全記事
 
-> ${site.description}。運営は${org.name}（${site.home}/）。全${posts.length}本、新しい順。
+> ${site.description}。運営は${org.name}（${site.home}/）。検索に出している${posts.length}本、新しい順。
 > 書き手は特に断りのないかぎり${author.name}（${author.role}）。各記事の URL が正本です。
 
 ${posts
