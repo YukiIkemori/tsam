@@ -105,6 +105,10 @@ const jsonld = {
         <p class="tag"><b><time datetime={p.date}>{p.ymd}</time></b>{p.tags.map((t) => <span>{t.ja}</span>)}</p>
         {updated && <p class="tag post__upd"><time datetime={p.modified}>{updated}</time><span>更新</span></p>}
       </div>
+      <nav class="crumbs" aria-label="パンくず">
+        <a href="/">{site.name}</a>
+        {tag && <><span aria-hidden="true">/</span><a href={`/tags/${tag.slug}`}>{tag.ja}</a></>}
+      </nav>
       <h1 class="post__title">{p.title}</h1>
     </header>
 
@@ -121,6 +125,9 @@ const jsonld = {
         )}
       </aside>
       <div class="post__main">
+        {p.hasLead && (
+          <p class="post__lead"><b>この記事の要点</b>{p.description}</p>
+        )}
         <div class="entry" set:html={p.html} />
         {p.textbook && (
           <aside class="post__book">

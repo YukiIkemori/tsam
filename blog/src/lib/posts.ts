@@ -40,6 +40,7 @@ export type Post = {
   textbook?: { url: string; title: string }; // 同じ主題の、教科書（tsam.co.jp/startup）の頁
   noindex: boolean; // 検索に出さない記事（頁は残す）
   seoTitle: string; // 検索結果に出す題。欄が無ければ title と同じ
+  hasLead: boolean; // 説明文を手で書いてある記事（頭に「この記事の要点」として出す。自動で切り出した書き出しは本文と同じなので出さない）
 };
 
 const DIR = path.join(process.cwd(), 'posts');
@@ -133,6 +134,7 @@ function load(): Post[] {
       hasTweet: html.includes('twitter-tweet'),
       textbook: data.textbook ? textbookPage(String(data.textbook), `posts/${file}`) : undefined,
       noindex: data.noindex === true,
+      hasLead: !!data.description,
       seoTitle: data.seo_title ? checkSeoTitle(String(data.seo_title), file) : String(data.title),
     });
   }
@@ -193,9 +195,10 @@ const RN = 4;
 const relatedMap = new Map<number, Post[]>();
 {
   for (const p of posts) {
-    const picked = p.relatedIds.map((id) => byId.get(id)).filter((x): x is Post => !!x).slice(0, 2);
+    // noindex の記事は関連記事に出さない（検索から外した頁へ、リンクの力を流さないため。2026-11-29）
+    const picked = p.relatedIds.map((id) => byId.get(id)).filter((x): x is Post => !!x && !x.noindex).slice(0, 2);
     const rest = posts
-      .filter((q) => q.id !== p.id && !picked.includes(q))
+      .filter((q) => q.id !== p.id && !q.noindex && !picked.includes(q))
       .map((q) => ({ q, s: similarity(p, q) }))
       .sort((a, b) => b.s - a.s)
       .map((x) => x.q);
@@ -204,7 +207,7 @@ const relatedMap = new Map<number, Post[]>();
   const inbound = new Map<number, number>(posts.map((p) => [p.id, 0]));
   for (const l of relatedMap.values()) for (const q of l) inbound.set(q.id, inbound.get(q.id)! + 1);
   const swapped = new Set<number>();
-  for (const o of posts.filter((p) => inbound.get(p.id) === 0)) {
+  for (const o of posts.filter((p) => !p.noindex && inbound.get(p.id) === 0)) {
     const hosts = posts
       .filter((h) => h.id !== o.id && !swapped.has(h.id))
       .map((h) => ({ h, s: similarity(o, h) }))
