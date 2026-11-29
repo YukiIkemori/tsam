@@ -125,9 +125,6 @@ const jsonld = {
         )}
       </aside>
       <div class="post__main">
-        {p.hasLead && (
-          <p class="post__lead"><b>この記事の要点</b>{p.description}</p>
-        )}
         <div class="entry" set:html={p.html} />
         {p.textbook && (
           <aside class="post__book">

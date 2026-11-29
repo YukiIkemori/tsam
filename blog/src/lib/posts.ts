@@ -40,7 +40,6 @@ export type Post = {
   textbook?: { url: string; title: string }; // 同じ主題の、教科書（tsam.co.jp/startup）の頁
   noindex: boolean; // 検索に出さない記事（頁は残す）
   seoTitle: string; // 検索結果に出す題。欄が無ければ title と同じ
-  hasLead: boolean; // 説明文を手で書いてある記事（頭に「この記事の要点」として出す。自動で切り出した書き出しは本文と同じなので出さない）
 };
 
 const DIR = path.join(process.cwd(), 'posts');
@@ -134,7 +133,6 @@ function load(): Post[] {
       hasTweet: html.includes('twitter-tweet'),
       textbook: data.textbook ? textbookPage(String(data.textbook), `posts/${file}`) : undefined,
       noindex: data.noindex === true,
-      hasLead: !!data.description,
       seoTitle: data.seo_title ? checkSeoTitle(String(data.seo_title), file) : String(data.title),
     });
   }
