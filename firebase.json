@@ -17,6 +17,8 @@
         { "source": "/archives/5455/", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
         { "source": "/archives/5428", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
         { "source": "/archives/5428/", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
+        { "source": "/archives/4152", "destination": "/", "type": 301 },
+        { "source": "/archives/4152/", "destination": "/", "type": 301 },
         { "source": "/archives/:id", "destination": "https://blog.tsam.co.jp/archives/:id", "type": 301 },
         { "source": "/blog", "destination": "https://blog.tsam.co.jp/", "type": 301 },
         { "source": "/pages/transaction", "destination": "/", "type": 301 },
@@ -44,7 +46,9 @@
         { "source": "/archives/5455", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
         { "source": "/archives/5455/", "destination": "https://tsam.co.jp/startup/user-interview", "type": 301 },
         { "source": "/archives/5428", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
-        { "source": "/archives/5428/", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 }
+        { "source": "/archives/5428/", "destination": "https://tsam.co.jp/startup/mindset", "type": 301 },
+        { "source": "/archives/4152", "destination": "https://tsam.co.jp/", "type": 301 },
+        { "source": "/archives/4152/", "destination": "https://tsam.co.jp/", "type": 301 }
       ],
       "headers": [
         { "source": "/_astro/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
