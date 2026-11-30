@@ -159,6 +159,8 @@ cd www && npm install && npm run build && npx astro preview   # http://localhost
 ## 旧サイトから引き継いだもの
 
 - URL：`/pages/privacy-policy` はそのまま。`/archives/<番号>` と `/blog` はブログへ 301。
+  `/archives/4152` は公式の表紙へ 301（2026-11-30。旧サイトで「株式会社tsam」の1位に出ていた頁で、記事ではないので引っ越しの165本に入っておらず、切り替えから 404 になっていた。
+  中身は確かめられていないが、検索の語から会社紹介と見て、会社概要のある表紙へ送った。ブログと公式の両方に書いてある）
   `/pages/transaction` `/pages/consulting-fees` `/payment/**` は表紙へ 301（`firebase.json`）
 - 旧サイトのアンカー（`/#section-contact` など）は、新しい見出しへ送る（`src/scripts/reveal.js`）
 - Google アナリティクスの測定ID（`site.ts`）
