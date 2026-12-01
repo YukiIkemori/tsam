@@ -17,6 +17,11 @@
 - ブログは意匠の部品（輪の o・ロゴ・`global.css`・`ring.js`・書いた人の節）を `www/src` からそのまま読む（`@www/…`）。
   **www の部品を直すとブログも変わる。**直したら両方を見る。ブログだけの部品は `blog/src/styles/blog.css`
 
+- **日本語の書体は、頁に出てくる字だけを読む**（2026-12-01、オーナー「表紙は軽くして」）。build の終わりに `www/tools/font-text.mjs` が全頁の Google Fonts の `<link>` を
+  「その頁の字だけ」に書き換える（公式もブログも。表紙で書体 68本・632KB → 5本・176KB。書体と太さは変えていないので絵は同じ）。
+  **スクリプトであとから字を入れるときは、その文を頁の中に持つ**（頁に無い字は代わりの書体で出る）。入力欄だけは端末の書体（`global.css` の `--type`）。
+  `Base.astro` の `<link>` の書き方を変えたら `font-text.mjs` の `FULL` も直す（合わないと build が止まる）。確かめるのは build のあと `node tools/font-check.mjs`（ブログは `node ../www/tools/font-check.mjs`）
+
 ## 検証
 
 ```bash
