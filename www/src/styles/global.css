@@ -22,6 +22,8 @@
   --display: 'Jost Variable', Jost, Futura, 'Century Gothic', sans-serif;
   --sans: 'IBM Plex Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 入力欄の字。Plex は頁に出てくる字だけを読んでいるので（tools/font-text.mjs）、打った字が二つの書体に分かれないよう端末の書体にする */
+  --type: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -382,6 +384,7 @@ body::after {
   background: none;
   color: inherit;
   font: inherit;
+  font-family: var(--type);
   font-size: 1rem;
   line-height: 1.7;
   min-height: 46px;
