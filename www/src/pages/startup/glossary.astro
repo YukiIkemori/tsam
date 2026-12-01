@@ -4,7 +4,7 @@ import O from '../../components/O.astro';
 import About from '../../components/startup/About.astro';
 import '../../styles/startup.css';
 import { site } from '../../data/site';
-import { person, org } from '../../data/person';
+import { person, personLd, org } from '../../data/person';
 import { glossary as g, inline, plain, jaDate, NAME, BASE, PUBLISHED } from '../../lib/startup';
 
 // 用語集。原稿は startup/glossary.md（一行が一語）。語ごとに、詳しい頁へ線を張る。
@@ -23,7 +23,7 @@ const jsonld = {
       inLanguage: 'ja',
       datePublished: PUBLISHED,
       dateModified: g.mod,
-      author: { '@type': 'Person', '@id': person.id, name: person.name, url: person.url },
+      author: personLd,
       publisher: { '@type': 'Organization', '@id': org.id, name: org.name, url: org.url },
       isPartOf: { '@type': 'CollectionPage', '@id': `${shelf}#webpage`, name: NAME, url: shelf },
       mainEntity: { '@id': `${url}#terms` },

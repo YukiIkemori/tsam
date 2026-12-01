@@ -31,7 +31,7 @@ const cards = files.map((f) => {
   const [a, b] = cut(m.h1);
   return { slug: m.slug, word: r.en, tag: `Round ${String(r.n).padStart(2, '0')}`, ja: r.ja, lamps: r.n, a, b };
 });
-cards.push({ slug: 'index', word: 'Textb|ok', tag: 'Textbook', ja: '起業の教科書', lamps: 0, a: meta(join(src, 'index.md')).h1, b: `全${files.length + 2}頁`, hero: true });
+cards.push({ slug: 'index', word: 'Textb|ok', tag: 'Textbook', ja: '起業の教科書', lamps: 0, a: meta(join(src, 'index.md')).h1, b: `${files.length}の問いと用語集`, hero: true });
 cards.push({ slug: 'glossary', word: 'Gl|ssary', tag: 'A–Z', ja: 'スタートアップのはじめ方', lamps: 0, a: meta(join(src, 'glossary.md')).h1, b: '' });
 
 (async () => {

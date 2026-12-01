@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import O from '../components/O.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
-import { years, books } from '../data/person';
+import { years, books, person as personData } from '../data/person';
 import { all, recent } from '../data/activities';
 import { pages as tbPages, NAME as tbName } from '../lib/startup';
 import { inline } from '../scripts/inline';
@@ -12,7 +12,7 @@ import { inline } from '../scripts/inline';
 const ymd = (d: string) => d.replaceAll('-', '.');
 
 // 教科書（/startup）への入口。文は教科書の目次の説明文にあるものだけ。
-const textbook = { name: tbName, lead: 'スタートアップの起業を、問い一つにつき一頁で学べる教科書です。起業の基本、会社設立と資本政策、アイデア、検証、ビジネスモデル、成長、ピッチ、Exitまで。', total: tbPages.length + 2 };
+const textbook = { name: tbName, lead: 'スタートアップの起業を、問い一つにつき一頁で学べる教科書です。起業の基本、会社設立と資本政策、アイデア、検証、ビジネスモデル、成長、ピッチ、Exitまで。', total: tbPages.length };
 
 // title は30全角以内、description は90〜125全角。どちらも頁に見えている事実だけで書く。
 const title = '株式会社tsam（ツァム）｜スタートアップ支援・代表 池森裕毅';
@@ -74,7 +74,7 @@ const jsonld = {
         { '@type': 'CollegeOrUniversity', name: '信州大学' },
         { '@type': 'CollegeOrUniversity', name: '情報経営イノベーション専門職大学' },
       ],
-      sameAs: site.social.map((s) => s.href),
+      sameAs: personData.sameAs,
     },
     ...books.map((b) => ({
       '@type': 'Book',
@@ -200,7 +200,7 @@ const jsonld = {
       <p class="tbdoor__title rv">{textbook.name}</p>
       <div class="tbdoor rv">
         <p>{textbook.lead}</p>
-        <a class="more" href="/startup">教科書を読む<small>全{textbook.total}頁</small><span aria-hidden="true">→</span></a>
+        <a class="more" href="/startup">教科書を読む<small>{textbook.total}の問い＋用語集</small><span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

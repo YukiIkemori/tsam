@@ -1,9 +1,19 @@
 ---
 // 教科書の頁の終わりに出る「書いた人」。経歴の文のあとに、この教科書の成り立ちを一文だけ足す
 // （目次の前書きにある事実。「大学と起業支援の現場で使っている講座のテキストを、問いごとに組み直した」）。
+// そのすぐ下に、講演・審査・メンタリングの相談への入口を一つ置く（2026-12-01 オーナー「問い合わせフォームとかも」）。
+// 行き先は公式の表紙のお問い合わせ（/#contact）。フォームは一つだけにしておく。輪の席（O）は持たせない（大きな見出しを増やさない）。
 import Author from '../Author.astro';
 import { NAME } from '../../lib/startup';
 ---
 <Author local>
   <p>『{NAME}』は、大学と起業支援の現場で使っている講座のテキストを、問いごとに組み直したものです。</p>
 </Author>
+<aside class="tb-ask" aria-label="ご相談">
+  <div class="tb-ask__in">
+    <p class="tag"><b>Contact</b><span>ご相談</span></p>
+    <p class="tb-ask__title">講演・審査員・<span class="nb">メンタリングのご相談</span></p>
+    <p class="tb-ask__body">講演や審査員のご依頼、起業のメンタリングやコンサルティングのご希望など、お気軽にどうぞ。</p>
+    <a class="tb-ask__go" href="/#contact">お問い合わせフォームへ<span aria-hidden="true">→</span></a>
+  </div>
+</aside>
