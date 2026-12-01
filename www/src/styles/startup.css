@@ -196,3 +196,17 @@
   .tb-terms dt { grid-column: 1 / 5; }
   .tb-terms dd { grid-column: 6 / 13; }
 }
+
+/* 書いた人の節のすぐ下の、ご相談への入口（components/startup/About.astro）。
+   暗い節（書いた人）の下に薄いグレーの帯を一本。差し色のコーラルは線と矢印だけ（明るい地で文字に使わない） */
+.tb-ask { background: var(--paper); border-top: 4px solid var(--coral); padding: clamp(40px, 7vw, 88px) var(--pad); }
+.tb-ask__in { display: grid; gap: 0.9em; max-width: 46em; }
+.tb-ask__title { font-size: clamp(1.25rem, 2.6vw, 1.875rem); font-weight: 400; letter-spacing: 0.06em; line-height: 1.5; }
+.tb-ask__body { font-size: 0.9375rem; line-height: 1.9; color: var(--mute); }
+.tb-ask__go {
+  justify-self: start; display: inline-flex; align-items: center; gap: 0.8em; min-height: 52px; margin-top: 0.4em;
+  padding: 0 1.4em; background: var(--ink); color: #fff; font-size: 0.9375rem; letter-spacing: 0.06em; text-decoration: none;
+}
+.tb-ask__go span { font-family: var(--mono); color: var(--coral); transition: transform 0.2s; }
+.tb-ask__go:hover span { transform: translateX(4px); }
+.tb-ask__title .nb { white-space: nowrap; }

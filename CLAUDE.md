@@ -12,7 +12,7 @@
 - `blog/` が blog.tsam.co.jp。Astro。`npm run build` で `blog/dist/` に出る。旧ブログ（WordPress）の165本を 2026-11-26 に全部移した。
   URL は `blog.tsam.co.jp/archives/<番号>` の形を変えない（オーナー決定）。2026-11-26 に本番を切り替えた。
   Firebase のサイトは公式とは別（`firebase.json` の `tsam-blog`）
-- `www/startup/` が教科書「スタートアップのはじめ方」の原稿（40頁）。tsam.co.jp/startup に出る。2026-11-26 に off-notes.com/startup/ から引っ越した。
+- `www/startup/` が教科書「スタートアップのはじめ方」の原稿（38の問い＋目次＋用語集）。tsam.co.jp/startup に出る。2026-11-26 に off-notes.com/startup/ から引っ越した。
   off-notes 側の 301 も同じ日に入れた（`docs/startup-move.md`）。下の「教科書」を読むこと
 - ブログは意匠の部品（輪の o・ロゴ・`global.css`・`ring.js`・書いた人の節）を `www/src` からそのまま読む（`@www/…`）。
   **www の部品を直すとブログも変わる。**直したら両方を見る。ブログだけの部品は `blog/src/styles/blog.css`
@@ -83,7 +83,7 @@ cd www && npm install && npm run build && npx astro preview   # http://localhost
 - **直したら頭の欄の `mod:` を今日にする**（sitemap の lastmod と構造化データの dateModified がここから出る。無い頁は引っ越し前の最終更新日 2026-11-20）
 - build が止めるもの：title 30全角超、description 90〜125全角の外、行き先の無い内部リンク、ほかの頁の本文・関連から線が来ていない頁
 - **頁を足すとき**：`pages/NN-slug.md` を足し、近い頁の `related` と本文から線を張り、用語があれば `glossary.md` に足す。
-  目次の title の「全40頁」を直す。`cd www && node tools/og-startup.cjs` で SNS 用の画像を作る（流し忘れると `tools/verify.cjs` が出す）
+  目次の title の「38の問いと用語集」の数を直す（「全40頁」と書かない。目次の番号が01〜38なので、2頁足りないように見えると外部から指摘された 2026-12-01）。`cd www && node tools/og-startup.cjs` で SNS 用の画像を作る（流し忘れると `tools/verify.cjs` が出す）
 - 意匠：区分は八つで、札は「Round 01〜08」。頁の頭に区分の語（Intro・Money・Concept・Proof・Model・Growth・Story・Beyond。`startup.ts` の `rounds`）が大きく出て、
   その o に輪が座る。右肩の八つの灯りが、いま何ラウンド目か。読み終わりは「Next round」（次の頁）。**全頁同じ顔**（教科書なので変えない）。部品は `www/src/styles/startup.css`
 - 構造化データは Article・BreadcrumbList と、**頁に見えている「よくある質問」をそのまま写した FAQPage**（原稿の `?? 問い`）。用語集は DefinedTermSet。

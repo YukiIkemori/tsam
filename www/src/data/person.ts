@@ -10,6 +10,33 @@ export const person = {
     '1980年生まれ、千葉県松戸市出身。東京理科大学中退後、起業家として活動開始。',
     '現在は、信州大学特任教授として教育現場に携わる傍ら、後進の起業家育成に従事。',
   ],
+  // 構造化データの sameAs（「同じ人物だ」と機械に分からせる線）。本人を名指しで載せている公開ページだけ。
+  // off-notes の tools_person.py と同じ顔ぶれ（オーナーが使ってよいとしたウィキペディアと、そこから辿れる各機関の頁）。
+  // 2026-12-02 に全部 200 で開き、信州大学・iU・中小機構・国立国会図書館（著者名典拠）の頁に本人の名前があることを確かめた。
+  sameAs: [
+    'https://x.com/yuki_ikemori',
+    'https://www.facebook.com/yuki.ikemori',
+    'https://www.instagram.com/yuki.ikemori/',
+    'https://ja.wikipedia.org/wiki/%E6%B1%A0%E6%A3%AE%E8%A3%95%E6%AF%85',
+    'https://www.wikidata.org/wiki/Q121354745',
+    'https://soar-rd.shinshu-u.ac.jp/search/detail.html?systemId=yCTpuFyC&lang=ja&st=researcher',
+    'https://www.i-u.ac.jp/academics/faculty/yukiikemori/',
+    'https://www.smrj.go.jp/venture/bace/reboot/',
+    'https://id.ndl.go.jp/auth/ndlna/032974690',
+    'https://off-notes.com/about/',
+  ],
+};
+
+// 教科書の頁の author に書く形。Google の検証は @id をたどらないので、name・url・肩書き・sameAs をその場に持たせる。
+export const personLd = {
+  '@type': 'Person',
+  '@id': person.id,
+  name: person.name,
+  alternateName: person.latin,
+  url: person.url,
+  jobTitle: ['株式会社tsam 代表取締役', '信州大学 特任教授'],
+  affiliation: { '@type': 'CollegeOrUniversity', name: '信州大学' },
+  sameAs: person.sameAs,
 };
 
 export const org = {

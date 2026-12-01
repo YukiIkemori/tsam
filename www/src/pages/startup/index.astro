@@ -7,13 +7,12 @@ import Rows from '../../components/startup/Rows.astro';
 import About from '../../components/startup/About.astro';
 import '../../styles/startup.css';
 import { site } from '../../data/site';
-import { person, org } from '../../data/person';
+import { person, personLd, org } from '../../data/person';
 import { pages, rounds, inRound, index, glossary, no, jaDate, NAME, BASE, PUBLISHED } from '../../lib/startup';
 
 // 教科書の目次。大きな字は「Textbook」。区分は八つで、札は Round 01〜08（公式の節の札と同じ言い方）。
 // 区分ごとの大きな字（Intro・Money・Concept…）は src/lib/startup.ts の rounds。
 const url = `${site.url}${BASE}`;
-const total = pages.length + 2; // 各頁＋目次＋用語集
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -28,7 +27,7 @@ const jsonld = {
       datePublished: PUBLISHED,
       dateModified: index.mod,
       isPartOf: { '@id': `${site.url}/#website` },
-      author: { '@type': 'Person', '@id': person.id, name: person.name, url: person.url },
+      author: personLd,
       publisher: { '@type': 'Organization', '@id': org.id, name: org.name, url: org.url },
       mainEntity: {
         '@type': 'ItemList',
@@ -55,7 +54,7 @@ const jsonld = {
     <h1 class="tb-hero__h1"><span class="tb-hero__ja">{index.h1}</span> <span class="display tb-hero__word">Textb<O hero />ok</span></h1>
     <div class="hero__foot">
       <p class="hero__lead">起業を、問い一つにつき一頁で。</p>
-      <p class="tag"><b>全{total}頁</b><span>Round 01–08</span></p>
+      <p class="tag"><b>{pages.length}の問い＋用語集</b><span>Round 01–08</span></p>
       <a class="tag hero__next" href="#r1"><b>Round 01</b><span aria-hidden="true">↓</span></a>
     </div>
   </section>
