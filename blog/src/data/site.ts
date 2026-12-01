@@ -8,8 +8,10 @@ export const site = {
   description: '株式会社tsamブログ。起業家に向けたチップス、コラムなど',
   home: 'https://tsam.co.jp',
   email: 'ikemori@tsam.co.jp',
-  // 旧ブログと同じ Google アナリティクス（GA4）の測定ID。公式サイトとは別のID（旧サイトがそうなっていた）。
-  ga: 'G-J2L9RRSGC2',
+  // Google アナリティクス（GA4）の測定ID。ブログ専用のプロパティ「tsam Blog - GA4」（プロパティ 566488570）。公式サイトとは別。
+  // 2026-12-01 に旧ブログからの G-J2L9RRSGC2 を差し替えた：古いほうは管理しているアカウントが分からず、誰も数字を読めなかったため
+  // （新しいプロパティは Dots が作成。オーナーがカードで「差し替える」を選んだ）。古いプロパティの過去の数字は引き継いでいない。
+  ga: 'G-1GF22X6KQZ',
   // トップに出す最新記事の本数。全部は /archives に出る。
   latestCount: 10,
   social: [
