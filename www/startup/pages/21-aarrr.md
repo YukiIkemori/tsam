@@ -4,6 +4,7 @@ title: AARRRとは｜North Star Metricの決め方
 h1: AARRRとは。グロース指標とNorth Star Metricの決め方
 desc: AARRRとは、ユーザーの行動を獲得、活性化、継続、紹介、収益の5段階に分けて計測するフレームワーク。最優先で見るのは継続（Retention）である。North Star Metric（北極星指標）の意味と選び方、KPIの絞り方も解説。
 kw: AARRR とは, North Star Metric, 北極星指標, KPI 設計 スタートアップ, パイレーツメトリクス, リテンション
+owns: AARRR, North Star, 北極星指標
 blurb: 獲得、活性化、継続、紹介、収益。最優先は継続。
 lead: AARRRとは、ユーザーの行動をAcquisition（獲得）、Activation（活性化）、Retention（継続）、Referral（紹介）、Revenue（収益）の5段階に分解して計測するフレームワークである。順番通りに改善する必要はなく、多くの場合、最優先で見るべきはRetentionである。あわせて、ユーザーにもたらしている価値を表す単一の指標、North Star Metric（北極星指標）を一つ置く。
 point: AARRRは、獲得、活性化、継続、紹介、収益の5段階で計測する地図である

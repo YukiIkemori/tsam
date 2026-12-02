@@ -4,6 +4,8 @@ title: UGCとPGCの違い｜コンテンツ供給モデルの選び方
 h1: UGCとPGCの違い。コンテンツ供給モデルの選び方
 desc: UGCはユーザーが作るコンテンツ、PGCは専門家が作るコンテンツのこと。審査なしUGC、審査制UGC、PGCの3つのモデルを、ネットワーク効果、運営コスト、質、集まる速さで比較する。最もバランスが良いのは審査制UGCである。
 kw: UGC とは, PGC とは, UGC PGC 違い, CGM, ユーザー生成コンテンツ, プラットフォーム コンテンツ
+owns: UGC, PGC
+anchor: CGM
 blurb: 審査なしUGC、審査制UGC、PGC。3つを比べる。
 lead: UGC（User Generated Content）とはユーザーが作るコンテンツのこと、PGC（Professionally Generated Content）とは専門家やプロが作るコンテンツのことである。プラットフォームのコンテンツ供給モデルは、審査の無いUGC、審査制UGC、PGCの3つに分けられる。3つを比べると、自走性とネットワーク効果を持ちながら質も担保できる、審査制UGCが最もバランスが良い。
 point: UGCモデルは、ユーザーが作ったコンテンツが主要なコンテンツになるモデルである
