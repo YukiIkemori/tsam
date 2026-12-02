@@ -14,7 +14,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { tags as tagDefs, site } from '../data/site';
-import { textbookPage } from './textbook';
+import { textbookPage, ownedTerms, linkInBody } from './textbook';
 
 export type Tag = (typeof tagDefs)[number];
 export type Post = {
@@ -38,6 +38,7 @@ export type Post = {
   relatedIds: number[];
   hasTweet: boolean;
   textbook?: { url: string; title: string }; // 同じ主題の、教科書（tsam.co.jp/startup）の頁
+  textbookSlug?: string;
   noindex: boolean; // 検索に出さない記事（頁は残す）
   seoTitle: string; // 検索結果に出す題。欄が無ければ title と同じ
 };
@@ -106,6 +107,8 @@ function load(): Post[] {
     const date = jst(data.date);
     const mod = data.modified ? jst(data.modified) : date;
     const slugs: string[] = data.tags ?? [];
+    const tb = data.textbook ? textbookPage(String(data.textbook), `posts/${file}`) : undefined;
+    if (tb) html = linkInBody(html, tb);
     list.push({
       id,
       url: `/archives/${id}`,
@@ -131,12 +134,28 @@ function load(): Post[] {
       toc: toc.length >= 3 ? toc : [],
       relatedIds: data.related ?? [],
       hasTweet: html.includes('twitter-tweet'),
-      textbook: data.textbook ? textbookPage(String(data.textbook), `posts/${file}`) : undefined,
+      textbook: tb ? { url: tb.url, title: tb.title } : undefined,
+      textbookSlug: tb?.slug,
       noindex: data.noindex === true,
       seoTitle: data.seo_title ? checkSeoTitle(String(data.seo_title), file) : String(data.title),
     });
   }
+  for (const p of list) checkOverlap(p);
   return list.sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+// 教科書優先の番人（2026-12-02 オーナー「重なるなら、教科書コンテンツ優先」。決まりは textbook.ts の頭）。
+// 記事の題か検索用の題が教科書の受け持つ語を含むなら、textbook: が要る。検索に出す記事なら、検索用の題はその語を含めない。
+function checkOverlap(p: Post) {
+  const where = `posts/${p.id}`;
+  for (const h of ownedTerms(`${p.title} ${p.seoTitle}`)) {
+    if (!p.textbookSlug)
+      throw new Error(`${where}: 題が教科書の「${h.term}」（tsam.co.jp/startup/${h.slug}）と重なる。頭の欄に textbook: ${h.slug} を付け、seo_title からその語を外す（同じ問いに答える記事なら noindex: true）`);
+  }
+  if (p.noindex) return;
+  for (const h of ownedTerms(p.seoTitle)) {
+    throw new Error(`${where}: seo_title「${p.seoTitle}」が教科書の「${h.term}」（${h.slug}）を狙っている。その語は教科書に譲り、記事ならではの切り口で題を付ける`);
+  }
 }
 
 export const posts = load();
