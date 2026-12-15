@@ -7,6 +7,11 @@
       "trailingSlash": false,
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "redirects": [
+        {
+          "source": "/.well-known/acme-challenge/:token",
+          "destination": "http://mail.tsam.co.jp/.well-known/acme-challenge/:token",
+          "type": 302
+        },
         { "source": "/archives/4561", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
         { "source": "/archives/4561/", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
         { "source": "/archives/5447", "destination": "https://tsam.co.jp/startup/tam-sam-som", "type": 301 },
@@ -37,6 +42,11 @@
       "trailingSlash": false,
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "redirects": [
+        {
+          "source": "/.well-known/acme-challenge/:token",
+          "destination": "http://mail.tsam.co.jp/.well-known/acme-challenge/:token",
+          "type": 302
+        },
         { "source": "/archives/4561", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
         { "source": "/archives/4561/", "destination": "https://tsam.co.jp/startup/what-is-startup", "type": 301 },
         { "source": "/archives/5447", "destination": "https://tsam.co.jp/startup/tam-sam-som", "type": 301 },
