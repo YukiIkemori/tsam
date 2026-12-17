@@ -35,6 +35,7 @@ DNS（お名前.com）と Firebase を触るのは Dots。サイトの中身と�
 - **いまの DNS**：A `tsam.co.jp` と A `blog.tsam.co.jp` は `199.36.158.100`（TTL 300）、TXT `blog` `hosting-site=tsam-blog`、A `mail` は `160.16.226.77`、四つの CNAME は `mail.tsam.co.jp`、MX は `mail.tsam.co.jp.`
 - **戻し方**：A の二行を `160.16.226.77` に書き換える（5 分で行き渡る）。さくらの旧サイトは止めていない
 - **残り**：(1) さくらの証明書（2027-01-29 まで）。**2026-12-15、オーナーの選択で合言葉の道の転送（`/.well-known/acme-challenge/:token` → `http://mail.tsam.co.jp/…` へ 302）を公式・ブログとも本番に入れた。**さくらの nginx はこの道を https へ飛ばさず 404 で受ける（同日に確認）。効いたかは 2026-12-30 ごろの更新で分かる。サーバーを作った方からは返事が無い。外してよいのは、さくらの証明書から tsam.co.jp 系の名前を外したあと。
+  **2026-12-17、さくら離脱（メールは Google Workspace、Stoked・tsam.jp も Firebase）でさくらの証明書が要らなくなったので、この転送を公式・ブログとも外した。mail.tsam.co.jp と 101・investors・test・wp の行も同じ日に消した。**
   (2) 2026-11-27 から GitHub（main）から出せる（`docs/deploy.md`）。101 へのリンクを外した版とフォームの直しは、その道で出す。(3) フォームの受け口。(4) Search Console は済み（2026-11-27 00:29、Dots が既存の sc-domain:tsam.co.jp に二つの sitemap を送信）。
   (5) 落ち着いたら TTL を 3600 に戻す。(6) 切り替えたあとの外からの着信を、実物でもう一度見る（21:45 の時点ではまだ一通も来ていない）
 
