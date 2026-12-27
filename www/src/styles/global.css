@@ -356,6 +356,9 @@ body::after {
 }
 .more:hover { border-bottom-color: var(--coral); }
 .more span { font-family: var(--mono); }
+/* 会社概要の中のリンク。字はまわりの行と同じ大きさ、線は字のすぐ下（行の罫線と二重に見せない） */
+.spec .more { font-size: 1rem; margin-block: -8px; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.spec .more:hover { text-decoration-color: var(--coral); }
 
 .recent { border-top: 1px solid var(--line); }
 .recent li {
