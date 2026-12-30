@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../components/O.astro';
 // 本文は旧サイト（WordPress の固定ページ privacy-policy、2022-01-25 更新）のまま。
-// 変えたのは、お問い合わせ窓口へのリンク先（/#section-contact → /#contact）だけ。
+// 変えたのは、お問い合わせ窓口へのリンク先（/#section-contact → /#contact）と、
+// 「お問い合わせフォームについて」の節（2026-12-30、フォームをその場で送信する形にしたとき。オーナー了承）。
 ---
 <Base title="プライバシーポリシー｜株式会社tsam" description="株式会社tsamのプライバシーポリシー（個人情報の取得・利用目的・第三者提供・開示等の請求・管理について）。" path="/pages/privacy-policy">
   <article class="page">
@@ -40,6 +41,8 @@ import O from '../../components/O.astro';
         <li>公共の利益保護が必要とされる場合</li>
       </ol>
 
+      <h2>お問い合わせフォームについて</h2>
+      <p>お問い合わせフォームでは、機械による送信を防ぐために Cloudflare, Inc. の Cloudflare Turnstile を使用しています。また、フォームに入力された内容は、Google LLC のサービスを通じて当社宛ての電子メールとして送信されます。</p>
       <h2>関係法令等の遵守</h2>
       <p>当社は、個人情報に関して適用される法令を遵守し、適切な情報保護措置を維持、改善していきます。</p>
 
