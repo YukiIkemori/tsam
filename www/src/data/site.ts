@@ -11,10 +11,10 @@ export const site = {
   // お問い合わせフォームの送信先。空のあいだは、送信ボタンでメールアプリを開く（mailto）。
   // 受け口（Google Apps Script のウェブアプリ。forms/contact.gs、手順は docs/contact-form.md）の URL と、
   // 下の turnstileSiteKey の両方を入れると、その場で送信する動きに切り替わる。
-  contactEndpoint: '',
+  contactEndpoint: 'https://script.google.com/macros/s/AKfycbxgPRuD6FaZSWvtSl4iFCuKdxSJgHARp4tDY0BsCAF4NunC33AvT8r0z14Wfy4Og_CwNg/exec',
   // 機械でないことの確認（Cloudflare Turnstile）のサイトキー。公開してよい値（シークレットのほうは受け口の側にだけ置く）。
   // フォームは、この確認の結果を添えて送る（受け口は、確認の無い送信を受けない）。
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAHJZfvJuvUQES7t-',
   // トップの「最近の活動」に出す件数（新しい順）。全件は /record に出る。
   recentCount: 8,
   social: [
